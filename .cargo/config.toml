@@ -1,0 +1,8 @@
+[alias]
+xtask = "run --package xtask --"
+
+[target.wasm32-unknown-unknown]
+# SIMD128 is supported by every browser we target and by Workers; tiny-skia and
+# fast_image_resize only use SIMD on wasm with it. Relaxed SIMD stays off (not
+# deterministic). getrandom needs an explicit backend on wasm32-unknown-unknown.
+rustflags = ["-C", "target-feature=+simd128", "--cfg", 'getrandom_backend="wasm_js"']

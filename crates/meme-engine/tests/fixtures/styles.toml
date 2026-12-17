@@ -1,0 +1,32 @@
+# Named text styles for preview and export tests. Sizes are
+# fractions of frame height; stroke width is a fraction of the font size.
+
+[classic]                       # white Impact-style caption with a black outline
+fonts = ["anton", "oswald-bold"]
+fill = "#ffffff"
+stroke = { color = "#000000", width = 0.08 }
+uppercase = true
+size = { min = 0.035, max = 0.11 }
+line_height = 1.2               # 1.05 lets accents on capitals hit the line above
+align = "center"
+valign = "middle"
+
+[classic-label]                 # smaller classic text for labels on a scene
+inherit = "classic"
+uppercase = false
+size = { min = 0.025, max = 0.07 }
+
+[modern]                        # dark sentence-case text, for caption bands and light areas
+fonts = ["inter-bold", "oswald-bold"]
+fill = "#111111"
+stroke = { color = "#000000", width = 0 }
+uppercase = false
+size = { min = 0.025, max = 0.07 }
+line_height = 1.2
+align = "center"
+valign = "middle"
+
+[modern-light]                  # the same on dark areas
+inherit = "modern"
+fill = "#ffffff"
+stroke = { color = "#000000", width = 0.05 }

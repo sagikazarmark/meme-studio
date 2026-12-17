@@ -1,0 +1,26 @@
+# Devenv
+.devenv*
+devenv.local.nix
+devenv.local.yaml
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml
+
+# Rust
+target/
+
+.env
+
+# Build outputs
+/apps/web/public/workers/
+/apps/web/node_modules/
+/apps/web/assets/studio.css
+
+# Wrangler
+.wrangler/
+
+# Python
+__pycache__/

@@ -1,0 +1,36 @@
+[package]
+name = "web"
+version = "0.0.0"
+description = "Meme Studio browser editor (Dioxus)"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+dioxus = { workspace = true, features = ["launch", "lib", "router"] }
+dioxus-icons = "0.1"
+dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "8db95e8d6e024f3181547100ba74724db0793780", default-features = false, features = ["router"] }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+gloo-net.workspace = true
+gloo-timers = { version = "0.3", features = ["futures"] }
+# The renderer only: codecs live in the codec worker.
+imgpipe = { workspace = true, default-features = false, features = ["overlay"] }
+js-sys = "0.3"
+meme-engine.workspace = true
+serde.workspace = true
+serde_json = "1"
+wasm-bindgen.workspace = true
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "AbortController", "Blob", "BlobPropertyBag", "CanvasRenderingContext2d", "Crypto", "CssStyleDeclaration", "Document",
+    "DomRect", "File", "FileList", "FocusOptions", "History", "HtmlCanvasElement",
+    "HtmlInputElement", "ImageData", "Location", "Navigator", "RequestCache",
+    "Response", "Storage", "Window", "Worker", "WorkerOptions", "WorkerType",
+] }
+
+[features]
+default = ["web"]
+web = ["dioxus/web"]
+# Hot reload and logging for `just dev`; never in release builds.
+dev = ["dioxus/devtools", "dioxus/logger"]

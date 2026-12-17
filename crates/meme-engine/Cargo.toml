@@ -1,0 +1,26 @@
+[package]
+name = "meme-engine"
+version = "0.0.0"
+description = "Editor logic shared by every app platform: documents, undo, styles, rendering, search, export"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# Only the export worker needs the full-size image codecs.
+export = ["imgpipe/png", "imgpipe/jpeg"]
+
+[dependencies]
+imgpipe = { workspace = true, default-features = false, features = ["overlay"] }
+serde.workspace = true
+unicode-segmentation = "1"
+
+[dev-dependencies]
+imgpipe = { workspace = true, features = ["overlay", "png", "jpeg"] }
+serde_json = "1"
+toml = "1"
+
+[[test]]
+name = "preview_export"
+required-features = ["export"]

@@ -1,0 +1,28 @@
+[package]
+name = "export-worker"
+version = "0.0.0"
+description = "Web Worker for rendering and encoding Meme Studio exports"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Lossy WebP export through libwebp (needs the devenv C toolchain for wasm).
+# This crate is the final wasm binary, so it supplies libwebp's libc
+# functions through imgpipe's shim.
+webp = ["imgpipe/webp-libwebp", "imgpipe/wasm-libc-shim"]
+
+[dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+gloo-net.workspace = true
+imgpipe = { workspace = true, default-features = false, features = ["overlay"] }
+js-sys = "0.3"
+meme-engine = { workspace = true, features = ["export"] }
+serde_json = "1"
+wasm-bindgen.workspace = true
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Blob", "BlobPropertyBag"] }

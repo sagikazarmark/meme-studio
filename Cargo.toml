@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*", "xtask"]
+# Native crates only. wasm crates are built per package with an explicit
+# target (see justfile), so feature unification never mixes the two.
+default-members = ["crates/*", "xtask"]
+
+[workspace.package]
+edition = "2024"
+license = "AGPL-3.0-only"
+repository = "https://github.com/sagikazarmark/meme-studio"
+publish = false
+
+[workspace.dependencies]
+imgpipe = "0.2"
+meme-engine = { path = "crates/meme-engine" }
+gloo-net = { version = "0.6", default-features = false, features = ["http"] }
+
+# One exact wasm-bindgen version for the whole workspace. It must match the
+# wasm-bindgen-cli in devenv, which dx uses as well.
+wasm-bindgen = "=0.2.130"
+
+# Default features include devtools (hot patching), which must stay out of
+# release builds; each member enables what it needs.
+dioxus = { version = "0.7", default-features = false }
+serde = { version = "1", features = ["derive"] }
+
+# Size-optimized build for both the app and its export worker.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# Image work is unbearably slow unoptimized; keep dev builds debuggable but fast.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.imgpipe]
+opt-level = 2

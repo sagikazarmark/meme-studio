@@ -1,0 +1,25 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/workers/*
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+# Combined static previews. Production serves these paths on the catalog route.
+/catalog/latest.json
+  Cache-Control: no-cache
+
+/catalog/catalog*
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalog/templates/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalog/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,17 @@
+# Static assets only. A separate deployment owns /catalog/* on this host.
+# Build with `just build-app`, deploy with `just deploy-app` (see DEPLOY.md).
+name = "meme-studio"
+compatibility_date = "2026-10-01"
+
+# The app's hostname, as a Custom Domain (Cloudflare creates the DNS record
+# and certificate).
+routes = [{ pattern = "memestud.io", custom_domain = true }]
+# Only on that domain, but keep per-version preview URLs on workers.dev for
+# `just deploy-app-preview`.
+workers_dev = false
+preview_urls = true
+
+[assets]
+directory = "../../target/dx/web/release/web/public"
+# Unknown paths get index.html, so client-side routes load the app.
+not_found_handling = "single-page-application"

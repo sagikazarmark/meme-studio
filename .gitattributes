@@ -1,0 +1,2 @@
+# Keep the bundled test fonts' upstream license texts verbatim.
+crates/meme-engine/tests/fixtures/fonts/*-OFL.txt -text -whitespace
