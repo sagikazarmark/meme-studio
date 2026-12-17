@@ -13,7 +13,7 @@ dioxus-icons = "0.1"
 dioxus-primitives = { git = "https://github.com/DioxusLabs/components", rev = "8db95e8d6e024f3181547100ba74724db0793780", default-features = false, features = ["router"] }
 futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
 gloo-net.workspace = true
-gloo-timers = { version = "0.3", features = ["futures"] }
+gloo-timers = { version = "0.4", features = ["futures"] }
 # The renderer only: codecs live in the codec worker.
 imgpipe = { workspace = true, default-features = false, features = ["overlay"] }
 js-sys = "0.3"

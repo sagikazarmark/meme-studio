@@ -14,7 +14,7 @@ publish = false
 [workspace.dependencies]
 imgpipe = "0.2"
 meme-engine = { path = "crates/meme-engine" }
-gloo-net = { version = "0.6", default-features = false, features = ["http"] }
+gloo-net = { version = "0.8", default-features = false, features = ["http"] }
 
 # One exact wasm-bindgen version for the whole workspace. It must match the
 # wasm-bindgen-cli in devenv, which dx uses as well.
